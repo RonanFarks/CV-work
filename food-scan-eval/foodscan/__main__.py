@@ -18,6 +18,9 @@ from .scoring import score_prediction, summarise
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# The model Centile's food scan runs on in production, so results describe the real feature.
+DEFAULT_MODEL = "claude-sonnet-5-5"
+
 
 def _load(path: str):
     try:
@@ -66,9 +69,7 @@ def cmd_run(args) -> int:
     if args.mock:
         scanner = MockScanner(ds)
     else:
-        model = args.model or os.environ.get("FOODSCAN_MODEL")
-        if not model:
-            sys.exit("Pass --model (or set FOODSCAN_MODEL) with the model id you want to test, or use --mock.")
+        model = args.model or os.environ.get("FOODSCAN_MODEL") or DEFAULT_MODEL
         scanner = ClaudeScanner(model, system_prompt, effort=args.effort)
 
     photos = ds.photos[: args.limit] if args.limit else ds.photos
@@ -153,7 +154,7 @@ def main(argv=None) -> int:
 
     r = sub.add_parser("run", help="scan every photo and score the results")
     r.add_argument("dataset")
-    r.add_argument("--model", help="model id to test (or set FOODSCAN_MODEL)")
+    r.add_argument("--model", help=f"model id to test (default {DEFAULT_MODEL}, or set FOODSCAN_MODEL)")
     r.add_argument("--prompt", default=os.path.join(HERE, "prompts", "scan_v1.md"))
     r.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"])
     r.add_argument("--repeats", type=int, default=1, help="scan each photo N times to measure consistency")

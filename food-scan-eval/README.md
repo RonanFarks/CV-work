@@ -29,6 +29,7 @@ Also recorded: failed or declined scans (counted, never silently dropped), laten
 - **Hidden ingredients are realistic and handled fairly.** Cooking oil or butter you cannot see is labelled `visible: no`: it counts toward the plate's true calories (users eat it) but the model is not penalised for failing to *see* it.
 - **Schema-enforced output.** The model must return a typed list of foods (Pydantic model + structured outputs), so a scan never fails on JSON parsing and every field is present.
 - **Deterministic, auditable matching.** Predicted names are matched to labels with normalised token matching plus per-food aliases (`pap|maize meal porridge`), not an LLM judge. The same predictions always score the same, and `items.csv` shows every pairing so mismatches are easy to audit and fix without re-running the model (`python -m foodscan score`).
+- **Tests the production model by default.** Runs use `claude-sonnet-5-5`, the model behind Centile's food scan, so the numbers describe the shipped feature; `--model` compares others.
 - **Prompts are versioned files** (`prompts/scan_v1.md`), so a result always says exactly which prompt produced it, and prompt changes can be compared run against run.
 - **Honest uncertainty.** With 20 to 50 photos, a single percentage is noisy, so headline metrics carry 95% bootstrap confidence intervals (resampling whole photos).
 - **Slices, not just averages.** Photos are tagged (`plate`, `hidden-fat`, `angle-45`, `fork`...) and results are broken down by tag, e.g. does a fork in the frame help it judge scale?
@@ -47,8 +48,9 @@ python -m foodscan run datasets/placeholder --mock
 python -m foodscan check datasets/v1
 
 # 3. Real run. Credentials: `ant auth login`, or set ANTHROPIC_API_KEY
-python -m foodscan run datasets/v1 --model <model-id> --limit 3          # cheap smoke test first
-python -m foodscan run datasets/v1 --model <model-id> --repeats 3         # full run, 3 scans per photo
+python -m foodscan run datasets/v1 --limit 3          # cheap smoke test first
+python -m foodscan run datasets/v1 --repeats 3         # full run, 3 scans per photo
+python -m foodscan run datasets/v1 --model <model-id>  # compare another model
 
 # 4. Fixed a label or alias? Re-score the saved predictions for free
 python -m foodscan score results/<run-folder>
