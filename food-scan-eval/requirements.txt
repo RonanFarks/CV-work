@@ -1,0 +1,4 @@
+anthropic>=2.20
+pydantic>=2
+pillow>=10
+pytest>=8

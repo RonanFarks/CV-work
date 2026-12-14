@@ -1,0 +1,7 @@
+food,aliases,kcal_per_100g,protein_per_100g,carbs_per_100g,fat_per_100g,source
+banana,,89,1.1,22.8,0.3,placeholder (approx. USDA)
+white rice,rice|cooked rice|steamed rice,130,2.7,28.2,0.3,placeholder (approx. USDA)
+chicken breast,chicken|grilled chicken,165,31,0,3.6,placeholder (approx. USDA)
+sunflower oil,oil|cooking oil,884,0,0,100,placeholder (approx. USDA)
+boiled egg,egg|eggs|hard boiled egg,155,12.6,1.1,10.6,placeholder (approx. USDA)
+apple,red apple,52,0.3,13.8,0.2,placeholder (approx. USDA)
